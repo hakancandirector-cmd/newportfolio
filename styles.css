@@ -1312,7 +1312,6 @@ a {
 .grid-container .grid-item.show-full-opacity {
     opacity: 1 !important;
     transform: scale(1);
-    z-index: 2;
 }
 
 @keyframes fadeInUp {
@@ -2454,7 +2453,7 @@ a {
 }
 /* Ensure transition applies on mouseleave too */
 .grid-image.zoom-on-hover img {
-    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: transform 0.6s cubic-bezier(0.25,  0.46, 0.45, 0.94);
 }
 
 /* ==========================================
@@ -3562,7 +3561,7 @@ a {
 
 .perspective-item {
     transition: transform 0.3s ease, color 0.3s ease;
-    cursor: default;
+    cursor: none;
 }
 
 .perspective-item:hover {
@@ -3763,6 +3762,7 @@ a {
     align-items: center;
     justify-content: center;
 }
+
 /* Reuse gallery container styles from about section */
 
 /* Sticky Footer Reveal REMOVED */
@@ -4212,201 +4212,173 @@ main {
 }
 
 /* ==========================================
-   PRINT STYLES
+   MOBILE FULLSCREEN STORY MODE
    ========================================== */
-@media print {
-    /* Reset Animations & Visibility */
-    *, *::before, *::after {
-        opacity: 1 !important;
-        visibility: visible !important;
-        transform: none !important;
-        transition: none !important;
-        animation: none !important;
-        color: #000 !important; /* Force black text everywhere */
-        text-shadow: none !important;
-        background-color: transparent !important; /* Remove background colors that might hide text */
-        box-shadow: none !important;
-    }
 
-    body {
-        background: #fff !important;
-        cursor: auto !important;
-        overflow: visible !important;
+@media (max-width: 768px) {
+    /* Main Layout - Enable Global Snap */
+    html {
+        scroll-snap-type: y mandatory;
+        scroll-padding-top: 0;
     }
-
-    /* Keep images visible but normal */
-    img, video {
-        opacity: 1 !important;
-        visibility: visible !important;
-    }
-
-    /* Hide Navigation & Interactive Elements */
-    .side-nav,
-    .custom-cursor,
-    .grid-lines,
-    .footer-video-bg,
-    .arrow,
-    .nav-menu,
-    .modal-close,
-    .project-modal {
-        display: none !important;
-    }
-
-    /* Ensure Layout Flow */
+    
+    /* Make sections snap-align */
+    /* Intro acts as the cover story */
     .intro-header {
-        padding: 40px 0 !important;
-        margin-bottom: 40px !important;
+        height: 100vh; /* Full height */
+        min-height: 100vh;
+        scroll-snap-align: start;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end; /* Text at bottom */
+        padding-bottom: 120px; /* Space for bottom content */
+        margin-bottom: 0;
+        box-sizing: border-box;
+        padding-top: 80px; /* Space for fixed header */
+    }
+
+    /* Adjust Intro Text for Cover Look */
+    .intro-content {
+        height: auto;
+    }
+
+    /* Grid Container - Remove grid, make list */
+    .work-grid, .grid-container {
         display: block !important;
+        padding: 0 !important; /* Remove horizontal padding for full bleed */
+        margin: 0 !important;
+        gap: 0 !important;
     }
 
-    .intro-text-wrapper, .intro-content {
-        display: block !important;
-    }
-
-    .logo-static {
-        display: block !important;
-    }
-
-    .intro-title, .huge-id, .aol-headline {
-        color: #000 !important;
-        opacity: 1 !important;
-    }
-
-    /* Work Grid - linearize for print */
-    .work-grid {
-        display: block !important;
-        padding: 0 !important;
-    }
-
-    .grid-container {
-        display: block !important;
-    }
-
+    /* Each Project is a slide */
     .grid-item {
-        display: block !important;
-        width: 100% !important;
-        margin-bottom: 60px !important;
-        page-break-inside: avoid;
-        opacity: 1 !important;
-        transform: none !important;
-        border-bottom: 1px solid #000;
-        padding-bottom: 20px;
+        height: 100vh; /* Full viewport height */
+        width: 100vw;
+        scroll-snap-align: start;
+        position: relative;
+        overflow: hidden;
+        margin: 0 !important;
+        border-radius: 0 !important; /* Remove rounding for full edge-to-edge */
+        padding: 0 !important;
+        display: flex;
+        align-items: flex-end; /* Align content to bottom */
     }
-    
+
+    /* Media Fullscreen Background */
     .grid-image {
-        max-height: 400px;
-        margin-bottom: 20px !important;
-        border: 1px solid #ccc;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 0 !important;
+        z-index: 1;
     }
 
-    /* Info visible */
+    .grid-image video,
+    .grid-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 0 !important;
+    }
+
+    /* Dark Overlay for Text Readability */
+    .grid-image::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 60%;
+        background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    /* Project Info Overlay */
     .tesir-info {
-        opacity: 1 !important;
-        display: block !important; 
-        margin-top: 20px;
-    }
-    
-    /* Footer */
-    .footer {
-        padding: 40px 0 !important;
-        position: static !important;
-    }
-    
-    .footer-container {
-        display: block !important;
-    }
-    
-    .footer-social {
-        position: static !important;
-        justify-content: flex-start !important;
-        margin-top: 20px !important;
-        display: flex !important;
-        gap: 20px !important;
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        padding: 0 24px 48px 24px; /* Padding bottom for safe area */
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        opacity: 1 !important; /* Force visible */
+        transform: translateY(0); /* Reset any hover transforms */
     }
 
-    .footer-social a {
-        text-decoration: none !important;
-        border-bottom: 1px solid #000;
-        color: #000 !important;
+    /* Hide the huge ID on mobile stories to save space or style differently */
+    .info-right .huge-id {
+        display: none;
+    }
+
+    /* Top Left Meta (Category/Date) - Positioned like Stories top bar */
+    .info-left .info-row:first-child {
+        position: absolute;
+        top: -75vh; /* Move to top of screen */
+        left: 24px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 13px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.9);
+        background: rgba(0,0,0,0.3);
+        padding: 6px 12px;
+        border-radius: 20px;
+        backdrop-filter: blur(4px);
     }
     
-    /* Reveal About Text */
+    /* workaround for 1st child being moved, targeting the "Job/Client" line */
+    .info-left .info-row:nth-child(2) {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 32px;
+        line-height: 1;
+        font-weight: 500;
+        margin-bottom: 8px;
+        color: #fff;
+        text-transform: uppercase;
+    }
+
+    /* Description Text - Clamped */
+    .info-left .info-row:last-child {
+        font-family: 'Space Mono', monospace;
+        font-size: 13px;
+        line-height: 1.4;
+        color: rgba(255, 255, 255, 0.85);
+        max-width: 100% !important;
+        margin-top: 0 !important;
+        
+        display: -webkit-box;
+        -webkit-line-clamp: 3; /* Limit to 3 lines */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Other Sections Snap Too */
+    #about, .tesir-split-layout, .king-section {
+        min-height: 100vh;
+        scroll-snap-align: start;
+        display: flex;
+        align-items: center; 
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+    }
+
+    /* Fix About Section for Mobile Snap */
     .about-grid-text {
-        display: block !important;
-        opacity: 1 !important;
-        margin-top: 40px !important;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 24px !important;
+        background: #f5f5f5; /* Distinct background */
     }
 
     .footer-about-short {
-        color: #000 !important;
+        padding-top: 60px;
     }
-}
-
-.about-chat-link {
-    display: inline-block; /* Changed to inline-block for better transform scaling */
-    color: #181818;
-    text-decoration: none;
-    border-bottom: 1px solid #181818;
-    font-family: 'Space Mono', monospace;
-    font-size: 13px;
-    font-weight: 700;
-    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Matched ease */
-    cursor: none;
-    pointer-events: auto; /* Re-enable pointer events since parent has none */
-}
-
-/* Removed ::after arrow styles */
-
-.about-chat-link:hover {
-    opacity: 1;
-    transform: scale(1.2); /* Matched animation */
-    /* Removed padding/letter-spacing shifts */
-}
-
-/* ==========================================
-   SKETCH CIRCLE HIGHLIGHT (Subtle)
-   ========================================== */
-.sketch-circle {
-    position: relative;
-    display: inline-block;
-    z-index: 1;
-    white-space: nowrap;
-    padding: 0 4px;
-}
-
-.sketch-circle::before {
-    content: '';
-    position: absolute;
-    top: -4px;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    box-sizing: content-box;
-    padding: 2px 0;
-    
-    border: 1px solid currentColor;
-    border-radius: 95% 85% 65% 55% / 55% 45% 65% 75%;
-    
-    transform: rotate(-1deg) scale(1.05);
-    pointer-events: none;
-    z-index: -1;
-    opacity: 0.6;
-}
-
-.sketch-circle::after {
-    content: '';
-    position: absolute;
-    top: -2px;
-    left: -2px;
-    width: 100%;
-    height: 100%;
-    box-sizing: content-box;
-    
-    border: 0.8px solid currentColor;
-    border-radius: 45% 85% 65% 95% / 85% 65% 55% 45%;
-    
-    transform: rotate(0.4deg) scale(1.02);
-    pointer-events: none;
-    z-index: -1;
-    opacity: 0.4;
 }
